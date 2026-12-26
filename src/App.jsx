@@ -74,7 +74,9 @@ export default function App() {
     .select("*")
     .eq("id", id)
     .single();
-
+console.log("PROFİL HATASI:", error);
+console.log("PROFİL VERİSİ:", data);
+console.log("GİRİŞ ID:", id);
   console.log("PROFİL SONUCU:", { data, error, id });
 
   if (error) {
