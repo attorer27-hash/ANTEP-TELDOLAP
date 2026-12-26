@@ -86,18 +86,29 @@ export default function App() {
 
   setLoading(false);
 }
-  const { data, error } = await supabase.from("profiles").select("*").eq("id", id).single();
-    if (error) {
-  alert("SUPABASE HATASI: " + error.message);
-}
-if (!data) {
-  alert("PROFİL VERİSİ BOŞ GELDİ");
-}
-  
-    console.log("PROFİL:", data, error);
-    console.log("GİRİŞ YAPAN ID:", id);
+ async function loadProfile(id) {
+  setLoading(true);
+  setNotice("");
+
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  console.log("PROFİL SONUCU:", { data, error, id });
+
+  if (error) {
+    setProfile(null);
+    setNotice("Profil yüklenemedi: " + error.message);
+  } else {
     setProfile(data);
-    setLoading(false);
+  }
+
+  setLoading(false);
+}
+
+async function refreshAll() {
   }
 
   async function refreshAll() {
