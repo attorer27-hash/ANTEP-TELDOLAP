@@ -49,9 +49,14 @@ export default function App() {
       else setLoading(false);
     });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => {
-      setSession(next);
-      if (!next) { setProfile(null); setLoading(false); }
-    });
+  setSession(next);
+  if (!next) {
+    setProfile(null);
+    setLoading(false);
+  } else {
+    setTimeout(() => loadProfile(next.user.id), 0);
+  }
+});
     return () => listener.subscription.unsubscribe();
   }, []);
 
