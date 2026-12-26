@@ -68,6 +68,7 @@ export default function App() {
     const { data, error } = await supabase.from("profiles").select("*").eq("id", id).maybeSingle();
     if (error) setNotice(error.message);
     console.log("PROFİL:", data, error);
+    console.log("GİRİŞ YAPAN ID:", id);
     setProfile(data);
     setLoading(false);
   }
