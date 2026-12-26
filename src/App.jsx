@@ -67,6 +67,7 @@ export default function App() {
   async function loadProfile(id) {
     const { data, error } = await supabase.from("profiles").select("*").eq("id", id).maybeSingle();
     if (error) setNotice(error.message);
+    console.log("PROFİL:", data, error);
     setProfile(data);
     setLoading(false);
   }
