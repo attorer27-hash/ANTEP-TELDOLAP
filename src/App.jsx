@@ -65,28 +65,7 @@ export default function App() {
   }, [profile?.id, profile?.role]);
 
 
-    async function loadProfile(id) {
-  setLoading(true);
-  setNotice("");
-
-  const { data, error } = await supabase
-    .from("profiles")
-    .select("*")
-    .eq("id", id)
-    .single();
-console.log("PROFİL HATASI:", error);
-console.log("PROFİL VERİSİ:", data);
-console.log("GİRİŞ ID:", id);
-  console.log("PROFİL SONUCU:", { data, error, id });
-
-  if (error) {
-    setProfile(null);
-    setNotice("Profil yüklenemedi: " + error.message);
-  } else {
-    setProfile(data);
-  }
-
-  setLoading(false);
+   
 }
  async function loadProfile(id) {
   setLoading(true);
